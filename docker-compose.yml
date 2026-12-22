@@ -1,0 +1,25 @@
+version: '3'
+services:
+  web:
+    build:
+      context: . # Path to the directory containing the Dockerfile
+      dockerfile: Dockerfile.dev # Development/Production Dockerfile
+    ports:
+      - "3000:3000"
+    volumes: # Mounts the node_modules directory and the current directory into the container
+      - /app/node_modules
+      - .:/app
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    volumes:
+      - /app/node_modules
+      - .:/app
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+    command: ["npm", "run", "test"]
