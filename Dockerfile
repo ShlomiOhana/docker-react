@@ -14,6 +14,7 @@ RUN npm run build
 
 # Second phase: Serve the React web app with Nginx
 FROM nginx
+EXPOSE 80
 # Copies static build artifacts into Nginx's serving directory (Built in Nginx path)
 COPY --from=builder /app/build /usr/share/nginx/html
 # No need to Run Nginx explicitly, as it is the default command for the Nginx image
