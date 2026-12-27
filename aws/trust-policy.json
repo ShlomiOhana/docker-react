@@ -1,0 +1,17 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Principal": { "Federated": "arn:aws:iam::486596084231:oidc-provider/token.actions.githubusercontent.com" },
+    "Action": "sts:AssumeRoleWithWebIdentity",
+    "Condition": {
+      "StringEquals": {
+        "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+        "token.actions.githubusercontent.com:sub": [
+          "repo:ShlomiOhana/docker-react:ref:refs/heads/master",
+          "repo:ShlomiOhana@37775907/docker-react@1505500013:ref:refs/heads/master"
+        ]
+      }
+    }
+  }]
+}

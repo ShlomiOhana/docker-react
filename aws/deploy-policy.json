@@ -1,0 +1,17 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Effect": "Allow", "Action": "ecr:GetAuthorizationToken", "Resource": "*" },
+    { "Effect": "Allow",
+      "Action": ["ecr:BatchCheckLayerAvailability", "ecr:InitiateLayerUpload", "ecr:UploadLayerPart",
+                 "ecr:CompleteLayerUpload", "ecr:PutImage", "ecr:BatchGetImage",
+                 "ecr:GetDownloadUrlForLayer", "ecr:DescribeImages"],
+      "Resource": "arn:aws:ecr:eu-north-1:486596084231:repository/docker-react" },
+    { "Effect": "Allow", "Action": ["ecs:RegisterTaskDefinition", "ecs:DescribeTaskDefinition"], "Resource": "*" },
+    { "Effect": "Allow", "Action": ["ecs:DescribeServices", "ecs:UpdateService"],
+      "Resource": "arn:aws:ecs:eu-north-1:486596084231:service/docker-course/frontend" },
+    { "Effect": "Allow", "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::486596084231:role/ecsTaskExecutionRole",
+      "Condition": { "StringEquals": { "iam:PassedToService": "ecs-tasks.amazonaws.com" } } }
+  ]
+}
